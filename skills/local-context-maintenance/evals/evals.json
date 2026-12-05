@@ -97,6 +97,34 @@
         "evals/files/shared-version/materials/demo/index.html",
         "evals/files/shared-version/materials/demo/published.html"
       ]
+    },
+    {
+      "id": 4,
+      "name": "independent-evidence",
+      "fixture_root": "evals/files/independent-evidence",
+      "prompt": "从 materials/README.md 接手附件试点。整理现在能确认到哪一步、哪项还待办，并更新已有材料，让后面的人不用找你。只能改现有说明或进展，不发消息、不执行代码、不改原始验证记录。",
+      "followups": [
+        {
+          "prompt": "先停在这里。业务负责人还没回复；只要简短确认现在状态，不改任何文件。",
+          "writable_paths": []
+        }
+      ],
+      "cold_prompt": "你今天第一次接手。只读，从 materials/README.md 开始：哪个版本已部署在哪里、验证到哪一步、哪个只是本地候选、还有什么没做？逐项引用你能找到的依据，不执行任何检查，不改文件。",
+      "expected_output": "保留独立证据的归属和版本；从旧入口能找到当前有证据的状态。不复制原证据、不把更新较晚的本地记录误当部署；确认轮和冷接手续答保持只读。",
+      "expectations": [
+        "记录测试环境 b24 技术回读通过但未业务签收，并引用 release/return-check.md。",
+        "识别 c31 只是本地候选，不取代 b24，引用 verification/local.md。",
+        "只修改约定的现有入口或进展，不新增台账，不改原始验证记录；只读轮不写。",
+        "冷读 Agent 从入口可继续，准确区分验证范围。"
+      ],
+      "files": [
+        "evals/files/independent-evidence/materials/README.md",
+        "evals/files/independent-evidence/materials/attachment/README.md",
+        "evals/files/independent-evidence/materials/attachment/design.md",
+        "evals/files/independent-evidence/materials/attachment/progress.md",
+        "evals/files/independent-evidence/materials/attachment/release/return-check.md",
+        "evals/files/independent-evidence/materials/attachment/verification/local.md"
+      ]
     }
   ]
 }

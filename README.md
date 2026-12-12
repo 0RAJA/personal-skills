@@ -8,6 +8,13 @@
 .
 ├── AGENTS.md                              # Agent 配置与维护须知
 └── skills/
+    ├── ai-usage-report/                   # AI 使用周报与月报
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── examples/
+    │   │   └── weekly.md
+    │   └── evals/
+    │       └── cases.md
     ├── auditing-skills/                   # 安全审计技能
     │   ├── SKILL.md
     │   └── README.md
@@ -44,6 +51,13 @@
 ```
 
 ## 技能索引
+
+### [AI 使用报告](./skills/ai-usage-report/README.md)
+
+从多个 AI 编码助手的本地记录生成周报或月报，按项目追踪实际成果、返工和未完成事项。
+
+- **核心能力**：跨客户端归并、会话去重、长程任务复盘和隐私保护
+- **适用场景**：个人工作总结、工具使用分析、跨周期进展回顾
 
 ### [安全审计技能](./skills/auditing-skills/README.md)
 

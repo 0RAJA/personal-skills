@@ -2,11 +2,14 @@
 
 可复用的 AI Agent 技能集合，适用于 Codex、Cursor 等 AI 编码助手。
 
+新增或维护技能时遵循[个人 Skill 配置规范](./SKILL_CONFIG.md)，统一管理个人默认值、工作区差异和配置迁移。
+
 ## 项目结构
 
 ```text
 .
-├── AGENTS.md                              # Agent 配置与维护须知
+├── AGENTS.md                              # 本地维护须知（Git 忽略）
+├── SKILL_CONFIG.md                        # 个人 Skill 配置规范
 └── skills/
     ├── ai-usage-report/                   # AI 使用周报与月报
     │   ├── SKILL.md

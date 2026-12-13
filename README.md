@@ -51,17 +51,13 @@
     ├── siyuan-openclaw-kb-maintenance/    # 思源笔记知识库维护
     │   ├── SKILL.md
     │   └── README.md
-    └── siyuan-wiki/                       # 思源认知 Wiki
+    └── agent-wiki/                        # 个人认知 Wiki
         ├── SKILL.md
         ├── README.md
-        ├── assets/
-        │   └── config.example.json
         ├── references/
         │   ├── wiki.md
         │   ├── templates.md
-        │   └── siyuan.md
-        ├── scripts/
-        │   └── resolve_config.py
+        │   └── adapter.md
         └── evals/
             ├── cases.md
             └── evolution.md
@@ -111,9 +107,9 @@
 - **核心能力**：官方接口选择、操作前后状态验证、部分成功恢复、安全日志
 - **适用场景**：本地或远程维护思源笔记，在明确授权下可靠修改知识库
 
-### [思源认知 Wiki](./skills/siyuan-wiki/README.md)
+### [Agent Wiki](./skills/agent-wiki/README.md)
 
-支持跨工作区和 Agent 共用个人 Wiki，也可为项目单独指定 Wiki。把分散的笔记和实践经验整理成可持续修订的主题，保留判断依据和重新评估的条件。
+由不同 Agent 共用个人知识库，具体载体的接入说明与目标绑定由用户在本地维护。把分散的笔记和实践经验整理成可持续修订的主题，保留判断依据和重新评估的条件。
 
 - **核心能力**：筛选可复用经验、跨领域追溯证据、按条件修订判断、规划知识导航
 - **适用场景**：技术选型复盘、排障经验复用、学习笔记整理和个人知识库体检

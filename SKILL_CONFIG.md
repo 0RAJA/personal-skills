@@ -50,6 +50,6 @@
 - [ ] 对涉及的升级路径验证旧版读取、迁移冲突和重装保护。对写入型技能验证提案后配置变化会阻止旧操作。
 - [ ] 声明跨工作区或跨宿主支持时，分别说明已验证的技能发现、配置解析、目标连接和任务执行范围。未实测项如实标注。
 
-## 参考实现
+## 个人适配说明与绑定
 
-[siyuan-wiki 的绑定规则](skills/siyuan-wiki/SKILL.md)将笔记本与三个文档入口整体选择。[配置模板](skills/siyuan-wiki/assets/config.example.json)和[只读解析器](skills/siyuan-wiki/scripts/resolve_config.py)展示了数据格式和优先级处理。资源归属由技能调用思源接口核实。文档 ID 格式和思源接口只适用于该技能。
+[agent-wiki 的适配约定](skills/agent-wiki/references/adapter.md)展示了个人配置需要多份文件的情况。配置目录可另存本人维护的 `ADAPTER.md`，说明如何使用授权接口核验和维护某种载体。绑定 JSON 只提供数据。工作区不能指定要加载的说明或代码，说明不能授予权限。技能包只维护约定，升级不覆盖个人说明。

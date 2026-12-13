@@ -45,7 +45,10 @@
     │   └── references/
     │       ├── existing-options.md
     │       └── python-pypi-release.md
-    └── siyuan-openclaw-kb-maintenance/    # 思源笔记知识库维护
+    ├── siyuan-openclaw-kb-maintenance/    # 思源笔记知识库维护
+    │   ├── SKILL.md
+    │   └── README.md
+    └── siyuan-wiki/                       # 思源认知 Wiki
         ├── SKILL.md
         └── README.md
 ```
@@ -93,6 +96,13 @@
 
 - **核心能力**：官方接口选择、操作前后状态验证、部分成功恢复、安全日志
 - **适用场景**：本地或远程维护思源笔记，在明确授权下可靠修改知识库
+
+### [思源认知 Wiki](./skills/siyuan-wiki/README.md)
+
+把分散的笔记和实践经验整理成可持续修订的主题，保留判断依据和重新评估的条件。
+
+- **核心能力**：按问题整合材料、追溯证据、区分观点与验证结果、识别重复和矛盾
+- **适用场景**：技术选型复盘、排障经验复用、学习笔记整理和个人知识库体检
 
 ## 安装
 

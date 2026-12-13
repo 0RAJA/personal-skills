@@ -8,7 +8,7 @@
 
 ```text
 .
-├── AGENTS.md                              # 本地维护须知（Git 忽略）
+├── AGENTS.md                              # 仓库级 Agent 维护须知
 ├── SKILL_CONFIG.md                        # 个人 Skill 配置规范
 └── skills/
     ├── ai-usage-report/                   # AI 使用周报与月报

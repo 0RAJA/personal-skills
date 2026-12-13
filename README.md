@@ -50,7 +50,11 @@
     │   └── README.md
     └── siyuan-wiki/                       # 思源认知 Wiki
         ├── SKILL.md
-        └── README.md
+        ├── README.md
+        ├── assets/
+        │   └── config.example.json
+        └── scripts/
+            └── resolve_config.py
 ```
 
 ## 技能索引
@@ -99,7 +103,7 @@
 
 ### [思源认知 Wiki](./skills/siyuan-wiki/README.md)
 
-把分散的笔记和实践经验整理成可持续修订的主题，保留判断依据和重新评估的条件。
+支持跨工作区和 Agent 共用个人 Wiki，也可为项目单独指定 Wiki。把分散的笔记和实践经验整理成可持续修订的主题，保留判断依据和重新评估的条件。
 
 - **核心能力**：按问题整合材料、追溯证据、区分观点与验证结果、识别重复和矛盾
 - **适用场景**：技术选型复盘、排障经验复用、学习笔记整理和个人知识库体检

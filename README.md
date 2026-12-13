@@ -56,10 +56,15 @@
         ├── README.md
         ├── assets/
         │   └── config.example.json
+        ├── references/
+        │   ├── wiki.md
+        │   ├── templates.md
+        │   └── siyuan.md
         ├── scripts/
         │   └── resolve_config.py
         └── evals/
-            └── cases.md
+            ├── cases.md
+            └── evolution.md
 ```
 
 ## 技能索引
@@ -110,7 +115,7 @@
 
 支持跨工作区和 Agent 共用个人 Wiki，也可为项目单独指定 Wiki。把分散的笔记和实践经验整理成可持续修订的主题，保留判断依据和重新评估的条件。
 
-- **核心能力**：按复用价值筛选材料、从实际问法追溯证据、区分观点与验证结果、检查主题与入口
+- **核心能力**：筛选可复用经验、跨领域追溯证据、按条件修订判断、规划知识导航
 - **适用场景**：技术选型复盘、排障经验复用、学习笔记整理和个人知识库体检
 
 ## 安装

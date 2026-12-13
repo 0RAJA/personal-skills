@@ -57,8 +57,7 @@
         ├── references/
         │   ├── wiki.md
         │   ├── templates.md
-        │   ├── adapter.md
-        │   └── migration.md
+        │   └── adapter.md
         └── evals/
             ├── cases.md
             └── evolution.md

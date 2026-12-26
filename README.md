@@ -16,7 +16,7 @@ npx skills add 0RAJA/personal-skills --skill agent-wiki -g
 
 | 我想做什么 | Skill | 能帮我解决什么问题 |
 | --- | --- | --- |
-| 积累个人知识 | [`agent-wiki`](./skills/agent-wiki/README.md) | 把笔记和实践整理成可复用的判断，保留依据和需要重新评估的条件。 |
+| 积累个人知识 | [`agent-wiki`](./skills/agent-wiki/README.md) | 从笔记中找回决策依据和排障方法，用新证据修订判断，保留适用条件与待验证的问题。 |
 | 接续长期项目 | [`local-context-maintenance`](./skills/local-context-maintenance/README.md) | 串联已有进展、证据和产物版本，让下一位接手者知道从哪里读起。 |
 | 复盘 AI 使用情况 | [`ai-usage-report`](./skills/ai-usage-report/README.md) | 从多个助手的本地记录生成周报或月报，按项目梳理成果和未完成事项，也可专项复盘协作中的反复纠正与工具障碍。 |
 | 学透一个技术主题 | [`deep-topic-learning`](./skills/deep-topic-learning/README.md) | 拆解大型代码库或框架，用实验和源码验证理解，记录尚未解决的疑问。 |

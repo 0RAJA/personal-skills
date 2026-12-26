@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vlog 剪辑与审片"
+  short_description: "把视频、照片和录音剪成短片，配字幕、调声音，也能审片或只改一段"
+  default_prompt: "用 $vlog-editing 把我给的素材和想法剪成一条 Vlog，保留有意思的现场声，交付可播放的成片和可修改的剪辑来源。"

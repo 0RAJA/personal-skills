@@ -72,7 +72,42 @@ def sample_times(value):
     return times
 
 
-def sheet(path, asset, output, count, at=None):
+def phone_layout(phone, ratio):
+    """以播放器为坐标系，先算可见区，再将控件边距换算到原片。"""
+    w, h, left, top, right, bottom = phone
+    fw, fh = max(w, h * ratio), max(h, w / ratio)
+    dx, dy = (fw - w) / 2, (fh - h) / 2
+    box = [(dx + left) / fw, (dy + top) / fh,
+           (dx + w - right) / fw, (dy + h - bottom) / fh]
+    return {"viewport": [w, h], "insets_ltrb": phone[2:],
+            "fill_clear_box": [round(x, 6) for x in box]}
+
+
+def phone_pair(img, ratio, phone, size):
+    from PIL import Image, ImageDraw
+
+    w, h, left, top, right, bottom = phone
+    width, height = size
+    pair = Image.new("RGB", (2 * width, height), "#080808")
+    # 解码器已应用旋转。用显示比例确定裁切，兼容非方形像素。
+    fit = (max(1, round(min(width, height * ratio))),
+           max(1, round(min(height, width / ratio))))
+    pair.paste(img.resize(fit), ((width - fit[0]) // 2, (height - fit[1]) // 2))
+    dx = img.width * max(0, 1 - w / (h * ratio)) / 2
+    dy = img.height * max(0, 1 - h * ratio / w) / 2
+    pair.paste(img.resize(size, box=(dx, dy, img.width - dx, img.height - dy)), (width, 0))
+    shade = Image.new("RGBA", size, (244, 58, 50, 96))
+    ImageDraw.Draw(shade).rectangle(
+        (round(left * width / w), round(top * height / h),
+         max(round(left * width / w), width - round(right * width / w) - 1),
+         max(round(top * height / h), height - round(bottom * height / h) - 1)),
+        fill=(0, 0, 0, 0))
+    for x in (0, width):
+        pair.paste(shade, (x, 0), shade)
+    return pair
+
+
+def sheet(path, asset, output, count, at=None, phone=None):
     video = next((s for s in asset["streams"] if s["codec_type"] == "video"), None)
     if video is None:
         if at is not None:
@@ -100,21 +135,42 @@ def sheet(path, asset, output, count, at=None):
         w, h = map(int, sar.split(":"))
         if w and h:
             ratio *= w / h
-    if int(video["rotation"]) % 180 == 90:
+    rotation = video["rotation"]
+    if phone and asset["format"].get("format_name", "").endswith("_pipe"):
+        # 手机照片的 EXIF 方向可能只在帧上。FFmpeg 解码时已经转正，显示比例也要同步。
+        data = json.loads(run(path, "ffprobe", [], [
+            "-select_streams", str(video["index"]), "-read_intervals", "%+#1",
+            "-show_entries", "frame_side_data=rotation", "-of", "json"]))
+        rotation = next((s["rotation"] for frame in data.get("frames", [])
+                         for s in frame.get("side_data_list", []) if "rotation" in s), rotation)
+    if int(rotation) % 180 == 90:
         ratio = 1 / ratio
     height = 400 if at is not None and ratio < 1 else 180
-    grid = Image.new("RGB", (320 * cols, (height + 24) * math.ceil(count / cols)), "#171717")
+    width = 320
+    if phone:
+        cols = min(2, count)
+        scale = min(320 / phone[0], 640 / phone[1])
+        width, height = (max(1, round(v * scale)) for v in phone[:2])
+    cell = width * (2 if phone else 1)
+    grid = Image.new("RGB", (cell * cols, (height + 24) * math.ceil(count / cols)), "#171717")
     draw = ImageDraw.Draw(grid)
     for i, t in enumerate(times):
         seek = ["-ss", str(t)] if t else []
+        bounds = "1280:1280" if phone else f"320:{height}"
         frame = run(path, "ffmpeg", ["-nostdin", *seek],
                     ["-map", f"0:{video['index']}", "-frames:v", "1",
-                     "-vf", f"scale=320:{height}:force_original_aspect_ratio=decrease",
+                     "-vf", f"scale={bounds}:force_original_aspect_ratio=decrease",
                      "-f", "image2pipe", "-c:v", "png", "-"])
         if not frame:
             raise ValueError(f"{t:g}s 未取得画面")
         with Image.open(io.BytesIO(frame)) as img:
-            x, y = i % cols * 320, i // cols * (height + 24)
+            x, y = i % cols * cell, i // cols * (height + 24)
+            if phone:
+                grid.paste(phone_pair(img, ratio, phone, (width, height)), (x, y))
+                for offset, label in [(0, "FIT"), (width, "FILL")]:
+                    draw.text((x + offset + 6, y + height + 3),
+                              f"{label}   {t:.3f}s", fill="white")
+                continue
             size = (max(1, min(320, round(height * ratio))), max(1, min(height, round(320 / ratio))))
             if size != img.size:
                 img = img.resize(size)
@@ -122,7 +178,10 @@ def sheet(path, asset, output, count, at=None):
             draw.text((x + 8, y + height + 3), f"#{i + 1}  requested {t:.3f}s", fill="white")
     with output.open("xb") as target:
         grid.save(target, format="JPEG", quality=90)
-    return {"file": str(output), "stream": video["index"], "requested_seconds": times}
+    result = {"file": str(output), "stream": video["index"], "requested_seconds": times}
+    if phone:
+        result["phone"] = phone_layout(phone, ratio)
+    return result
 
 
 def main():
@@ -130,6 +189,8 @@ def main():
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--decode", action="store_true", help="完整解码所有音视频流，跳过封面")
     parser.add_argument("--sheet", type=Path, help="新目录，首视频流预览，时间为请求采样点，非精确帧时间")
+    parser.add_argument("--phone", nargs=6, type=int, metavar=("W", "H", "L", "T", "R", "B"),
+                        help="配合 --sheet 对比完整显示与居中铺满，依次给出播放区宽高及左上右下遮挡像素")
     sampling = parser.add_mutually_exclusive_group()
     sampling.add_argument("--at", type=sample_times, help="指定单个视频取样秒数，以逗号分隔，配合 --sheet 使用")
     sampling.add_argument("--count", type=int, default=8, help="每个视频的最大采样数，默认 8")
@@ -138,6 +199,10 @@ def main():
         parser.error("--at 需要 --sheet 和一个视频文件")
     if not 1 <= args.count <= 100:
         parser.error("--count 应在 1 到 100 之间")
+    if args.phone:
+        w, h, left, top, right, bottom = args.phone
+        if not args.sheet or min(args.phone) < 0 or left + right >= w or top + bottom >= h:
+            parser.error("--phone 需要 --sheet，宽高须为正，遮挡不得为负或占满画面")
     if args.sheet:
         try:
             args.sheet.mkdir()
@@ -164,7 +229,8 @@ def main():
                 failed = True
         if args.sheet:
             try:
-                asset["sheet"] = sheet(path, asset, args.sheet / f"{i:04}.jpg", args.count, args.at)
+                asset["sheet"] = sheet(path, asset, args.sheet / f"{i:04}.jpg",
+                                       args.count, args.at, args.phone)
             except (ImportError, OSError, ValueError) as exc:
                 asset["sheet_error"] = str(exc)
                 failed = True

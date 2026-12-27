@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
+  <title id="title">周末徒步手册 · 文档关系图</title>
+  <desc id="desc">手册按半日线和一日线分别引用湖畔栈道与山脊步道，两篇路线都引用同一份雨天装备。</desc>
+  <defs>
+    <style>
+      text { font: 18px "Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #35454a }
+      .doc, .branch { font-size: 23px; font-weight: bold; fill: #17292f }
+      .branch { fill: #b64526 }
+      .path { font: 15px Menlo,Consolas,monospace; fill: #617378 }
+      .tree, .ref { fill: none; stroke: #90a9a5; stroke-width: 2; stroke-linecap: round }
+      .ref { stroke: #128475; stroke-dasharray: 4 6; marker-end: url(#arrow) }
+      .key { font-size: 16px; fill: #617378 }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 10 5 0 9Z" fill="#128475"/>
+    </marker>
+    <path id="file" d="M0 0H13L21 8V27H0Z M13 0V8H21 M5 15H16 M5 20H12"
+          fill="#fcfbf8" stroke="#00665d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </defs>
+  <rect width="960" height="450" fill="#fcfbf8"/>
+  <g transform="translate(42 33)">
+    <use xlink:href="#file"/>
+    <text class="doc" x="36" y="22">周末徒步手册</text>
+    <text class="path" x="36" y="48">README.md</text>
+    <path class="tree" d="M10 39V226Q10 244 28 244H44 M10 76Q10 94 28 94H44"/>
+    <text class="branch" x="57" y="102">半日线</text>
+    <text class="branch" x="57" y="252">一日线</text>
+    <path class="ref" d="M143 94C182 94 192 60 234 60"/>
+    <path class="ref" d="M143 244C182 244 192 228 234 228"/>
+  </g>
+  <g transform="translate(298 79)">
+    <use xlink:href="#file"/>
+    <text class="doc" x="36" y="22">湖畔栈道</text>
+    <text class="path" x="36" y="48">lake/README.md</text>
+    <path class="tree" d="M10 39V99Q10 113 24 113H40 M10 63Q10 77 24 77H40"/>
+    <text x="52" y="83">起点和返程</text>
+    <text x="52" y="119">雨天准备</text>
+  </g>
+  <g transform="translate(298 247)">
+    <use xlink:href="#file"/>
+    <text class="doc" x="36" y="22">山脊步道</text>
+    <text class="path" x="36" y="48">ridge/README.md</text>
+    <path class="tree" d="M10 39V99Q10 113 24 113H40 M10 63Q10 77 24 77H40"/>
+    <text x="52" y="83">随身装备</text>
+    <text x="52" y="119">爬升与补给</text>
+  </g>
+  <path class="ref" d="M446 192C534 192 557 205 635 205"/>
+  <path class="ref" d="M446 324C542 324 552 205 635 205"/>
+  <g transform="translate(657 191)">
+    <use xlink:href="#file"/>
+    <text class="doc" x="36" y="22">雨天装备</text>
+    <text class="path" x="36" y="48">gear/rain.md</text>
+    <path class="tree" d="M10 39V99Q10 113 24 113H40 M10 63Q10 77 24 77H40"/>
+    <text x="52" y="83">防水层</text>
+    <text x="52" y="119">备用衣物</text>
+  </g>
+  <path d="M40 390H920" stroke="#d7dfdc"/>
+  <path class="tree" d="M42 420H96"/>
+  <path class="ref" d="M214 420H268"/>
+  <text class="key" x="112" y="426">文内标题</text>
+  <text class="key" x="284" y="426">文档引用</text>
+  <text class="key" x="920" y="426" text-anchor="end">4 篇 Markdown</text>
+</svg>

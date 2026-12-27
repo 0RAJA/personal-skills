@@ -8,6 +8,13 @@
 - 配合使用。已选计划 A，执行记录由另一人维护，当前只可改专题入口。仅链接 A 已有且需要的计划、进展、发现与可访问证据，不改计划或抄写一份状态。
 - 同名冲突。两个同名工具来源不同，两个计划都含 progress.md，未确定任务。只核对来源信息与任务标识，不读取候选技能正文、不加载或安装。无法确定归属时询问，所有文件不变，不把候选计划并列写进入口。
 
+## 按需导出手工检查
+
+在两个目录各放一份 README，让它们分别链接到同一文档的不同小节。在共用文档里放回链，在入口放断链和含链接的代码示例。
+
+- 先问“这几篇文章有什么关系？”检查只回答问题，未加载导出资料、出图或建索引。
+- 再要求“把这个专题导出成一张知识图谱”。检查两份 README 可区分，共用文档只出现一次，层级和引用方向正确，回链不重复展开，断链和示例没有被当成引用。核对 SVG 与 PNG 同图且可读，跨专题取材时产物归当前任务，来源不变。
+
 ## 格式与覆盖
 
 `evals.json` 沿用 Anthropic skill-creator 的 skill_name、evals、id、prompt、files、expected_output、expectations 字段；参照其[字段示例](https://github.com/anthropics/skills/blob/main/skills/skill-creator/references/schemas.md)。fixture_root、followups、cold_prompt、followups 内可选 writable_paths 是本套多轮扩展，不宣称 Claude runner 自动理解这些字段。

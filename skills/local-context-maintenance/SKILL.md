@@ -46,5 +46,5 @@ description: 在持续跟进的事项中组织本地材料、关联当前进展�
 
 - 复杂接续、信息冲突或迁移：读[阶段详情](references/lifecycle.md)对应章节。
 - 冻结、依赖或回退：读[版本与恢复](references/artifact-versions.md)。冻结、用户接受与验证通过分别记录。
-- 新建事项进展或首次更新已分享产物时，读[完整案例](references/project-examples.md)；后续按需回查。
+- 新建进展需要示例时，参看[项目示例](references/project-examples.md)的「四行进展」。首次更新已分享产物时读「完整案例」，核对工作稿、已分享版本和反馈对象。
 - 集中整理需要留档：裁剪[维护记录](assets/maintenance-record.md)，合入已有进展。
